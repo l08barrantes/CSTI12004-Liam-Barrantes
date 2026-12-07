@@ -1,7 +1,7 @@
 // favoritas.js - Marcar las obras favoritas con clases (final de galeria.html)
 //Mosaico tien 10 obras
 const figuras = document.querySelectorAll("#mosaico .pieza");
- 
+
 //explorar las categorias
 const zonaCategorias = document.getElementById("categorias");
 //boton nuevo
@@ -14,20 +14,20 @@ botonFav.className = "etiqueta boton-favoritas";
 botonFav.textContent = "Ver solo favoritas";
 //lo pone en la pgina
 zonaCategorias.append(botonFav);
- 
+
 //parrafo nuevo para contar cantidad de favoritas
 const contadorFav = document.createElement("p");
 contadorFav.className = "seccion-entrada";
 //agregarlo
 zonaCategorias.append(contadorFav);
- 
+
 //crear funcion favoritas lleve la cuenta
 function contarFavoritas() {
   const n = document.querySelectorAll("#mosaico .pieza.favorita").length;
   contadorFav.textContent = `Favoritas: ${n} de ${figuras.length}`;
   console.log(`Favoritas: ${n}`);
 }
- 
+
 // por clic agregamos y quitamos favoritas
 figuras.forEach((f) => {
   f.addEventListener("click", () => {
@@ -36,7 +36,7 @@ figuras.forEach((f) => {
     contarFavoritas();
   });
 });
- 
+
 //boton que pone o quita favoritas
 botonFav.addEventListener("click", () => {
   const mosaicoFav = document.getElementById("mosaico");

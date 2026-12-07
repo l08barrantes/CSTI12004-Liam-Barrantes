@@ -199,12 +199,9 @@
             <picture>
               <source
                 media="(min-width: 1024px)"
-                srcset="recursos/foto-1-grande.jpg"
+                srcset="recursos/foto-1.jpg"
               />
-              <source
-                media="(min-width: 768px)"
-                srcset="recursos/foto-1-mediana.jpg"
-              />
+              <source media="(min-width: 768px)" srcset="recursos/foto-1.jpg" />
               <img
                 src="recursos/foto-1-pequena.jpg"
                 alt="Retrato en blanco y negro junto a una ventana"
@@ -222,12 +219,9 @@
             <picture>
               <source
                 media="(min-width: 1024px)"
-                srcset="recursos/foto-2-grande.jpg"
+                srcset="recursos/foto-2.jpg"
               />
-              <source
-                media="(min-width: 768px)"
-                srcset="recursos/foto-2-mediana.jpg"
-              />
+              <source media="(min-width: 768px)" srcset="recursos/foto-2.jpg" />
               <img
                 src="recursos/foto-2-pequena.jpg"
                 alt="Botella de vidrio sobre fondo neutro"
@@ -245,12 +239,9 @@
             <picture>
               <source
                 media="(min-width: 1024px)"
-                srcset="recursos/foto-3-grande.jpg"
+                srcset="recursos/foto-3.jpg"
               />
-              <source
-                media="(min-width: 768px)"
-                srcset="recursos/foto-3-mediana.jpg"
-              />
+              <source media="(min-width: 768px)" srcset="recursos/foto-3.jpg" />
               <img
                 src="recursos/foto-3-pequena.jpg"
                 alt="Pareja de novios caminando entre árboles"
@@ -266,12 +257,9 @@
             <picture>
               <source
                 media="(min-width: 1024px)"
-                srcset="recursos/foto-4-grande.jpg"
+                srcset="recursos/foto-4.jpg"
               />
-              <source
-                media="(min-width: 768px)"
-                srcset="recursos/foto-4-mediana.jpg"
-              />
+              <source media="(min-width: 768px)" srcset="recursos/foto-4.jpg" />
               <img
                 src="recursos/foto-4-pequena.jpg"
                 alt="Manos trabajando una pieza de barro"
@@ -287,12 +275,9 @@
             <picture>
               <source
                 media="(min-width: 1024px)"
-                srcset="recursos/foto-5-grande.jpg"
+                srcset="recursos/foto-5.jpg"
               />
-              <source
-                media="(min-width: 768px)"
-                srcset="recursos/foto-5-mediana.jpg"
-              />
+              <source media="(min-width: 768px)" srcset="recursos/foto-5.jpg" />
               <img
                 src="recursos/foto-5-pequena.jpg"
                 alt="Retrato corporativo sobre fondo gris"
@@ -308,12 +293,9 @@
             <picture>
               <source
                 media="(min-width: 1024px)"
-                srcset="recursos/foto-6-grande.jpg"
+                srcset="recursos/foto-6.jpg"
               />
-              <source
-                media="(min-width: 768px)"
-                srcset="recursos/foto-6-mediana.jpg"
-              />
+              <source media="(min-width: 768px)" srcset="recursos/foto-6.jpg" />
               <img
                 src="recursos/foto-6-pequena.jpg"
                 alt="Salón decorado durante una celebración"
@@ -337,6 +319,22 @@
           </p>
           <footer class="cita-autoria">Adriana Vargas · Diseñadora</footer>
         </blockquote>
+      </section>
+
+      <!--S16: catálogo de servicios leido desde data/servicios.json-->
+      <section id="catalogo" class="seccion">
+        <h2 class="seccion-titulo">Catálgo de Servicios</h2>
+        <p>
+          <label for="filtro">Mostrar:</label>
+          <select id="filtro">
+            <option value="todos">Todos</option>
+            <option value="retrato">Retrato</option>
+            <option value="producto">Productos</option>
+            <option value="evento">Eventos</option>
+          </select>
+        </p>
+        <ul id="lista-catalogo"></ul>
+        <p id="resumen-catalogo" class="estimado">Cargando servicios...</p>
       </section>
     </main>
 
@@ -372,15 +370,12 @@
 
       <p class="pie-creditos"><small>&copy; 2026 · Estudio Luz Clara</small></p>
     </footer>
-
     <script>
       console.log("Interno: se ejecuta al leerlo");
     </script>
-    <!--<script src="js/operadores.js"></script>-->
-    <!--<script src="js/promocion.js"></script>
-    <script src="js/agenda.js"></script>
-    <script src="js/decision.js"></script>-->
-    <script src="js/dom.js"></script>
     <script src="js/selectores.js"></script>
+    <script src="js/dom.js"></script>
+    <!--S16:catálogo de servicios leido desde data/servicios.json -->
+    <script src="js/catalogo.js"></script>
   </body>
 </html>

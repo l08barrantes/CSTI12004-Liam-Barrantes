@@ -18,7 +18,6 @@
     <link rel="icon" href="recursos/favicon.png" type="image/png" />
     <link rel="stylesheet" href="css/estilos.css" />
     <link rel="stylesheet" href="css/interacciones.css" />
-    <script src="js/app.js" defer></script>
   </head>
 
   <body>
@@ -300,7 +299,7 @@
                 name="mensaje"
                 class="campo-entrada"
                 rows="5"
-                maxlength="300"
+                maxlength="400"
               ></textarea>
               <small class="campo-ayuda">Máximo 400 caracteres.</small>
             </p>
@@ -378,14 +377,13 @@
             </figcaption>
           </figure>
         </div>
-      </section>
-
-      <!-- S10: vista de la miniaplicación escribe las reservas -->
-      <section id="reservas" class="seccion">
-        <h2 class="seccion-titulo">Reservas de la semana</h2>
-        <ol id="lista-reservas"></ol>
-        <p id="ingresos"></p>
-        <p id="aviso-reservas"></p>
+        <!-- S10 · aquí la vista de la miniaplicación escribe las reservas -->
+        <section id="reservas" class="seccion">
+          <h2 class="seccion-titulo">Reservas de la semana</h2>
+          <ol id="lista-reservas"></ol>
+          <p id="ingresos"></p>
+          <p id="aviso-reservas"></p>
+        </section>
       </section>
     </main>
 
@@ -419,17 +417,20 @@
 
       <p class="pie-creditos"><small>&copy; 2026 · Estudio Luz Clara</small></p>
     </footer>
-    <!-- <script src="js/ficha.js"></script>
-    <script src="js/tarifas.js"></script>
-    <script src="js/servicios.js"></script> -->
 
-    <!-- S09 miniaplicacion MVC: el orden importa -->
+    >
+    <script src="js/ficha.js"></script>
+    <script src="js/tarifas.js"></script>
+    <script src="js/servicios.js"></script>
+    <script src="js/nombre.js"></script>
+
+    <!--S09 miniaplicacion MVC: el orden importa-->
     <script src="js/mvc/modelo.js"></script>
     <script src="js/mvc/vista.js"></script>
     <script src="js/mvc/controlador.js"></script>
     <script src="js/mvc/reservas.js"></script>
-    <script src="js/nombre.js"></script>
-    <script src="js/mvc/solicitud.js"></script>
+    <script src="js/solicitud.js"></script>
     <script src="js/contador.js"></script>
+    <script src="js/cotizador.js"></script>
   </body>
 </html>
