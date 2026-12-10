@@ -3,7 +3,7 @@
 // usted escribe el código.
 // Pruebe con Live Server y la consola (F12) después de cada sección.
 
-// ---------- Elementos de la página (YA ESTÁN LISTOS)
+// ---------- Elementos de la página
 const filtro = document.getElementById("filtro");
 const listaCatalogo = document.getElementById("lista-catalogo");
 const resumenCatalogo = document.getElementById("resumen-catalogo");
@@ -20,80 +20,188 @@ const textoUbicacion = document.getElementById("texto-ubicacion");
 // ---------- Datos
 const CLAVE_REGISTROS = "pedal-libre.registros";
 const CLAVE_UBICACION = "pedal-libre.ubicacion";
-let catalogo = [];      // se llena con el JSON
-let registros = [];     // objetos Registro
+const MINIMO_LETRAS = 3;
+let catalogo = []; // se llena con el JSON
+let registros = []; // objetos Registro
 
 // Formato de colones: 18500 → "₡18 500"
 const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
 
-// switch: devuelve el nombre visible de cada categoría
+// Nombre visible de cada categoría
 function nombreCategoria(categoria) {
-  // Pista: switch (categoria) {
-  //   case "mantenimiento": return "Mantenimiento"; … default: … }
+  switch (categoria) {
+    case "mantenimiento":
+      return "Mantenimiento";
+    case "repuesto":
+      return "Repuestos";
+    case "accesorio":
+      return "Accesorios";
+    default:
+      return categoria;
+  }
 }
 
 // ---------- 1. Catálogo
+
+// Muestra los servicios de la categoría elegida y el resumen
 function mostrarCatalogo() {
-  // a) elegidos = catalogo.filter(…) según filtro.value ("todos" o categoría)
-  // b) destacado = catalogo.find(…) con x.destacado
-  // c) vaciar la lista (innerHTML = "") y recorrer elegidos con for…of:
-  //    crear un <li> con: nombre · categoría · precio
-  //    si NO está disponible: classList.add("agotado") y agregar " (agotado)"
-  //    si es el destacado: classList.add("destacado") y prepend;
-//    si no, append
-  // d) disponibles = elegidos.filter(…); suma con reduce; promedio redondeado
-  // e) resumen: "N disponibles · promedio ₡X"
+  const elegidos = catalogo.filter((x) => filtro.value === "todos" || x.categoria === filtro.value);
+  const destacado = catalogo.find((x) => x.destacado);
+
+  listaCatalogo.innerHTML = "";
+  for (const servicio of elegidos) {
+    const li = document.createElement("li");
+    li.textContent = `${servicio.nombre} · ${nombreCategoria(servicio.categoria)} · ${colones(servicio.precio)}`;
+
+    if (!servicio.disponible) {
+      li.classList.add("agotado");
+      li.textContent += " (agotado)";
+    }
+
+    // La marca «★ Recomendado» la pone el CSS (.destacado::after)
+    if (servicio === destacado) {
+      li.classList.add("destacado");
+      listaCatalogo.prepend(li);
+    } else {
+      listaCatalogo.append(li);
+    }
+  }
+
+  const disponibles = elegidos.filter((x) => x.disponible);
+  const suma = disponibles.reduce((s, x) => s + x.precio, 0);
+  const promedio = disponibles.length > 0 ? Math.round(suma / disponibles.length) : 0;
+  resumenCatalogo.textContent = `${disponibles.length} disponibles · promedio ${colones(promedio)}`;
 }
 
+// Llena el select con los servicios disponibles
 function llenarSelect() {
-  // Por cada disponible: crear <option> con value = codigo
-  // y texto = nombre (precio)
+  selItem.innerHTML = "";
+  for (const servicio of catalogo) {
+    if (servicio.disponible) {
+      const opcion = document.createElement("option");
+      opcion.value = servicio.codigo;
+      opcion.textContent = `${servicio.nombre} (${colones(servicio.precio)})`;
+      selItem.append(opcion);
+    }
+  }
 }
 
 // ---------- 2. Formulario
+
+// Crea un Registro con los datos del formulario
 function registroDelFormulario() {
-  // Buscar el item elegido con find (codigo === selItem.value)
-  // return new Registro(nombre sin espacios, item, cantidad, extra.checked)
+  const item = catalogo.find((x) => x.codigo === selItem.value);
+  return new Registro(cliente.value.trim(), item, cantidad.value, extra.checked);
 }
 
+// Valida, marca el error, activa el botón y muestra el total
 function revisarFormulario() {
-  // nombreOk: al menos 3 letras (trim) · cantidadOk: Number(cantidad) >= 1
-  // classList.toggle("error", …) en el nombre si escribió algo muy corto
-  // enviar.disabled = … (apagado si algo no está bien)
-  // estimado: "Total estimado: ₡…" con registroDelFormulario().total()
+  const nombre = cliente.value.trim();
+  const nombreOk = nombre.length >= MINIMO_LETRAS;
+  const cantidadOk = Number(cantidad.value) >= 1;
+
+  cliente.classList.toggle("error", nombre.length > 0 && !nombreOk);
+  enviar.disabled = !(nombreOk && cantidadOk);
+
+  const registro = registroDelFormulario();
+  const total = registro.item && cantidadOk ? registro.total() : 0;
+  estimado.textContent = `Total estimado: ${colones(total)}`;
 }
 
-// Pista: addEventListener "input" en cliente y cantidad;
-// "change" en item, extra y filtro
+cliente.addEventListener("input", revisarFormulario);
+cantidad.addEventListener("input", revisarFormulario);
+selItem.addEventListener("change", revisarFormulario);
+extra.addEventListener("change", revisarFormulario);
+filtro.addEventListener("change", mostrarCatalogo);
 
 // ---------- 3. Historial
+
+// Dibuja un <li> por orden con resumen()
 function mostrarRegistros() {
-  // Vaciar la lista y crear un <li> por registro con r.resumen()
+  listaRegistros.innerHTML = "";
+  for (const r of registros) {
+    const li = document.createElement("li");
+    li.textContent = r.resumen();
+    listaRegistros.append(li);
+  }
 }
 
+// Guarda el vector en localStorage
 function guardarRegistros() {
-  // localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros))
+  localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros));
 }
 
+// Lee las órdenes y las vuelve a crear como Registro
 function cargarRegistros() {
-  // getItem → si es null, salir · JSON.parse → map(…) a new Registro(…)
+  const texto = localStorage.getItem(CLAVE_REGISTROS);
+  if (texto === null) {
+    return;
+  }
+  registros = JSON.parse(texto).map((r) => new Registro(r.cliente, r.item, r.cantidad, r.extra, r.fecha));
 }
 
-// Pista: evento "submit" del formulario: preventDefault, crear, push,
-// guardar, mostrar, reset y revisarFormulario()
+// Al registrar: crea, agrega, guarda, muestra y limpia
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  registros.push(registroDelFormulario());
+  guardarRegistros();
+  mostrarRegistros();
+  formulario.reset();
+  revisarFormulario();
+});
 
 // ---------- 4. Geolocalización
+
+// Muestra la ubicación guardada
 function mostrarUbicacion(u) {
-  // "Ubicación guardada: lat, lng · fecha"
+  const fecha = new Date(u.fecha).toLocaleString("es-CR");
+  textoUbicacion.textContent = `Ubicación guardada: ${u.lat}, ${u.lng} · ${fecha}`;
 }
 
-// Pista: click en #ubicar: revisar "geolocation" in navigator,
-// getCurrentPosition(éxito, error). En el éxito: objeto { lat, lng, fecha },
-// setItem con JSON.stringify y mostrarUbicacion. En el error: el mensaje.
+// Pide la ubicación, la guarda y la muestra
+document.getElementById("ubicar").addEventListener("click", () => {
+  if (!("geolocation" in navigator)) {
+    textoUbicacion.textContent = "Este navegador no permite obtener la ubicación.";
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    (posicion) => {
+      const u = {
+        lat: Number(posicion.coords.latitude.toFixed(4)),
+        lng: Number(posicion.coords.longitude.toFixed(4)),
+        fecha: new Date().toISOString()
+      };
+      localStorage.setItem(CLAVE_UBICACION, JSON.stringify(u));
+      mostrarUbicacion(u);
+    },
+    (error) => {
+      textoUbicacion.textContent = `No se pudo ubicar: ${error.message}`;
+    }
+  );
+});
 
 // ---------- Inicio
-// a) Si hay ubicación guardada, mostrarla
-// b) cargarRegistros() y mostrarRegistros()
-// c) fetch("data/servicios.json") → respuesta.json() →
-//    catalogo = datos.servicios;
-//    mostrarCatalogo(); llenarSelect(); revisarFormulario();
+
+// a) Ubicación guardada
+const ubicacionGuardada = localStorage.getItem(CLAVE_UBICACION);
+if (ubicacionGuardada !== null) {
+  mostrarUbicacion(JSON.parse(ubicacionGuardada));
+}
+
+// b) Historial
+cargarRegistros();
+mostrarRegistros();
+
+// c) Catálogo desde el JSON
+fetch("data/servicios.json")
+  .then((respuesta) => respuesta.json())
+  .then((datos) => {
+    catalogo = datos.servicios;
+    mostrarCatalogo();
+    llenarSelect();
+    revisarFormulario();
+  })
+  .catch((error) => {
+    listaCatalogo.textContent = "No se pudo cargar el catálogo.";
+    console.error(error);
+  });
