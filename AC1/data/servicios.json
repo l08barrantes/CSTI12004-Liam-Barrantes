@@ -1,0 +1,21 @@
+{
+  "negocio": "Pedal Libre",
+  "servicios": [
+    { "codigo": "BI-01", "nombre": "Ajuste general", "categoria": "mantenimiento",
+      "precio": 10000, "disponible": true, "destacado": true },
+    { "codigo": "BI-02", "nombre": "Mantenimiento completo", "categoria": "mantenimiento",
+      "precio": 25000, "disponible": true, "destacado": false },
+    { "codigo": "BI-03", "nombre": "Cambio de cadena", "categoria": "repuesto",
+      "precio": 13500, "disponible": true, "destacado": false },
+    { "codigo": "BI-04", "nombre": "Llanta de montaña", "categoria": "repuesto",
+      "precio": 19000, "disponible": true, "destacado": false },
+    { "codigo": "BI-05", "nombre": "Pastillas de freno", "categoria": "repuesto",
+      "precio": 7500, "disponible": false, "destacado": false },
+    { "codigo": "BI-06", "nombre": "Casco", "categoria": "accesorio",
+      "precio": 22000, "disponible": true, "destacado": false },
+    { "codigo": "BI-07", "nombre": "Luz delantera", "categoria": "accesorio",
+      "precio": 8500, "disponible": true, "destacado": false },
+    { "codigo": "BI-08", "nombre": "Candado", "categoria": "accesorio",
+      "precio": 9000, "disponible": false, "destacado": false }
+  ]
+}
